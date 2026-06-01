@@ -3,4 +3,5 @@ transcript
 vsim.wlf
 *.log
 *.ucdb
+*.wlf
 

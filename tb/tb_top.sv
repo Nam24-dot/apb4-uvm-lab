@@ -21,6 +21,10 @@ module tb_top;
       .PREADY  (apb.PREADY),
       .PSLVERR (apb.PSLVERR)
   );
+  apb4_checker protocol_checker (
+      .PCLK(PCLK), .PRESETn(apb.PRESETn), .PSEL(apb.PSEL), .PENABLE(apb.PENABLE),
+      .PREADY(apb.PREADY), .PWRITE(apb.PWRITE), .PADDR(apb.PADDR), .PWDATA(apb.PWDATA)
+  );
 
   initial begin
     apb.PRESETn = 1'b0;
@@ -33,4 +37,3 @@ module tb_top;
     run_test("apb4_test");
   end
 endmodule
-
